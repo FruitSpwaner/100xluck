@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100X Luck Gift Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080713;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+}
+
+header {
+  padding: 30px 15px;
+  background: linear-gradient(135deg,#190c35,#080713);
+  border-bottom: 2px solid #a45cff;
+}
+
+.logo {
+  font-size: 48px;
+}
+
+h1 {
+  color: #c18aff;
+  text-shadow: 0 0 15px #853cff;
+  margin: 10px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 18px;
+}
+
+.card {
+  background: #171127;
+  border: 1px solid #8745d8;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 0 25px #35145c55;
+}
+
+p {
+  color: #b9afca;
+  margin-top: 10px;
+}
+
+.luck {
+  font-size: 42px;
+  color: #c18aff;
+  margin: 20px;
+  font-weight: bold;
+}
+
+.script-box {
+  background: #080610;
+  border: 1px solid #513274;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 20px 0;
+  color: #d5b2ff;
+  font-family: monospace;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#7135dd,#bd72ff);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#status {
+  color: #c18aff;
+  margin-top: 15px;
+}
+
+footer {
+  padding: 30px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍇</div>
+  <h1>100X LUCK GIFT HUB</h1>
+  <p>BLOX FRUITS SCRIPT HUB</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>⚡ 100X LUCK SCRIPT</h2>
+    <p>Copy the script using the button below.</p>
+
+    <div class="luck">100%</div>
+    <p>Luck display • Visual demo</p>
+
+    <div class="script-box" id="script">loadstring(game:HttpGet("https://raw.githubusercontent.com/fltxhle/100xluckbloxfruit/refs/heads/main/lua"))()</div>
+
+    <button onclick="copyScript()">
+      📋 COPY SCRIPT
+    </button>
+
+    <p id="status"></p>
+
+  </div>
+
+</div>
+
+<footer>
+  100X LUCK GIFT HUB<br><br>
+  Fan-made website • Not affiliated with Roblox
+</footer>
+
+<script>
+async function copyScript() {
+  const code = document.getElementById("script").innerText.trim();
+  const status = document.getElementById("status");
+
+  try {
+    await navigator.clipboard.writeText(code);
+    status.textContent = "✓ SCRIPT COPIED SUCCESSFULLY!";
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = code;
+    document.body.appendChild(area);
+    area.select();
+
+    const success = document.execCommand("copy");
+    area.remove();
+
+    status.textContent = success
+      ? "✓ SCRIPT COPIED SUCCESSFULLY!"
+      : "Please select and copy the script manually.";
+  }
+}
+</script>
+
+</body>
+</html>
