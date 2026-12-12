@@ -1,0 +1,182 @@
+
+-- ⭐ ALYA 100X LUCK - FAKE GACHA
+-- Visual simulation only
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Alya100XLuck"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 270, 0, 230)
+main.Position = UDim2.new(0.5, -135, 0.5, -115)
+main.BackgroundColor3 = Color3.fromRGB(15, 20, 40)
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(50, 130, 255)
+stroke.Thickness = 2
+stroke.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "⭐ ALYA 100X LUCK"
+title.TextColor3 = Color3.fromRGB(100, 170, 255)
+title.TextSize = 19
+title.Font = Enum.Font.GothamBold
+title.Parent = main
+
+local result = Instance.new("TextLabel")
+result.Size = UDim2.new(1, -20, 0, 75)
+result.Position = UDim2.new(0, 10, 0, 48)
+result.BackgroundColor3 = Color3.fromRGB(25, 35, 65)
+result.Text = "READY TO ROLL"
+result.TextColor3 = Color3.new(1, 1, 1)
+result.TextSize = 20
+result.Font = Enum.Font.GothamBold
+result.Parent = main
+
+Instance.new("UICorner", result).CornerRadius = UDim.new(0, 8)
+
+local function makeButton(name, position)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0, 115, 0, 42)
+    b.Position = position
+    b.BackgroundColor3 = Color3.fromRGB(35, 90, 190)
+    b.Text = name
+    b.TextColor3 = Color3.new(1, 1, 1)
+    b.TextSize = 14
+    b.Font = Enum.Font.GothamBold
+    b.Parent = main
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+    return b
+end
+
+local luck = makeButton("⭐ 100X LUCK",
+    UDim2.new(0, 12, 0, 145))
+
+local free = makeButton("🎲 FREE ROLL",
+    UDim2.new(0, 143, 0, 145))
+
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, 0, 0, 25)
+status.Position = UDim2.new(0, 0, 0, 195)
+status.BackgroundTransparency = 1
+status.Text = "Luck: OFF | Free Rolls: 0"
+status.TextColor3 = Color3.fromRGB(130, 180, 255)
+status.TextSize = 12
+status.Parent = main
+
+local luckEnabled = false
+local rolls = 0
+local busy = false
+
+luck.MouseButton1Click:Connect(function()
+    luckEnabled = not luckEnabled
+    luck.Text = luckEnabled and "⭐ LUCK: ON" or "⭐ 100X LUCK"
+    status.Text = "Luck: " .. (luckEnabled and "ON" or "OFF")
+        .. " | Free Rolls: " .. rolls
+end)
+
+local fruits = {
+    "Rocket", "Light", "Buddha", "Portal",
+    "Rumble", "Mammoth", "T-Rex", "Dough",
+    "Dragon", "Kitsune"
+}
+
+-- Fake notification
+local function showNotification()
+    local notification = Instance.new("TextLabel")
+    notification.Size = UDim2.new(0, 280, 0, 55)
+    notification.Position = UDim2.new(0.5, -140, 0, -70)
+    notification.BackgroundColor3 = Color3.fromRGB(20, 35, 65)
+    notification.Text = "🦣 Mammoth stored in inventory!"
+    notification.TextColor3 = Color3.fromRGB(120, 200, 255)
+    notification.TextSize = 15
+    notification.Font = Enum.Font.GothamBold
+    notification.Parent = gui
+
+    Instance.new("UICorner", notification).CornerRadius =
+        UDim.new(0, 10)
+
+    TweenService:Create(notification,
+        TweenInfo.new(0.4),
+        {Position = UDim2.new(0.5, -140, 0, 35)}
+    ):Play()
+
+    task.wait(3)
+    notification:Destroy()
+end
+
+free.MouseButton1Click:Connect(function()
+    if busy then return end
+    busy = true
+    rolls += 1
+
+    for i = 1, 20 do
+        result.Text = "🎲 " .. fruits[math.random(1, #fruits)]
+        task.wait(0.09 + i * 0.008)
+    end
+
+    local reward
+    if luckEnabled then
+        reward = "🦣 MAMMOTH!"
+    else
+        reward = fruits[math.random(1, #fruits)]
+    end
+
+    result.Text = "✨ " .. reward
+    result.TextColor3 = Color3.fromRGB(100, 200, 255)
+
+    status.Text = "Luck: " .. (luckEnabled and "ON" or "OFF")
+        .. " | Free Rolls: " .. rolls
+
+    if luckEnabled then
+        showNotification()
+    end
+
+    busy = false
+end)
+
+-- Draggable GUI
+local dragging = false
+local dragStart
+local startPos
+
+title.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(
+            startPos.X.Scale, startPos.X.Offset + delta.X,
+            startPos.Y.Scale, startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
